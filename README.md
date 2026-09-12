@@ -1,102 +1,130 @@
-# CloudVault
+# ⚡ CloudVault (Home to Lab)
 
-**CloudVault** is a modern, student-centric personal cloud storage and clipboard web application. It is designed to act as a secure, fast, and temporary bridge for students needing to transfer assignment files or text snippets between home and college computer labs (where USB drives are often forbidden, lost, or unsecure, and logging into personal email/drive accounts on lab computers presents credential theft risks).
+> **Student Personal Cloud Storage & Online Clipboard Bridge**  
+> Transfer project files, code snippets, and assignment notes between home and college computer lab terminals instantly using temporary 6-digit sharing codes.
+
+[![Live Demo](https://img.shields.io/badge/Live%20App-hometolab.vercel.app-0070f3?style=for-the-badge&logo=vercel&logoColor=white)](https://hometolab.vercel.app/)
+[![Version](https://img.shields.io/badge/Version-2.0.0-0ea5e9?style=for-the-badge)](https://hometolab.vercel.app/)
+[![Backend](https://img.shields.io/badge/Backend-Supabase-10b981?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
+[![License](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](LICENSE)
 
 ---
 
-## 🚀 Tech Stack
-- **Frontend**: HTML5, CSS3, Vanilla JavaScript (No Frameworks, No Bootstrap)
-- **Backend-as-a-Service**: Supabase (Authentication, PostgreSQL Database, Storage Bucket)
-- **Design Theme**: Premium glassmorphism light-blue and white theme (Soft Light-Blue `#F0F4F8` background, Crisp White `#FFFFFF` panels, Sky-Blue `#0284C7` primary highlights, with a fully responsive grid system and togglable dark mode).
+## 🎯 Overview
+
+College computer lab PCs present constant friction for students:
+1. **USB Drives Forbidden / Malware Risk**: USB ports are often disabled or spread viruses between lab PCs.
+2. **Credential Risk on Public PCs**: Logging into personal email or Google Drive accounts on shared lab PCs exposes accounts to keyloggers or forgotten active sessions.
+3. **Slow File Transfer**: Emailing files to oneself or using messaging apps is tedious and slow.
+
+**CloudVault (Home to Lab)** solves this problem completely. It provides a secure, lightweight student personal cloud that allows students to upload project files and notes at home and download them on lab terminals using a **temporary 6-digit sharing code** — without ever needing to log into their account on the public computer!
 
 ---
 
-## 📂 Project Structure
+## ✨ Key Features
+
+- ⚡ **Instant 6-Digit Share Codes**: Generate auto-expiring 6-digit retrieval codes for any file or note. Anyone with the code can download the file from the home page without logging in.
+- 📋 **Online Clipboard Bridge (`Ctrl + Shift + V`)**: Copy-paste text notes, terminal commands, URLs, or code snippets at home and access them instantly on lab computers.
+- 🎨 **Adaptive Glassmorphic Design System**: Modern, responsive interface with smooth micro-animations and full **Light Mode & Dark Mode** support.
+- 🚀 **New Version Experience Modal**: Built-in website-themed pop-up modal and navbar trigger prompting users to experience the latest platform updates (`hometolab.vercel.app`).
+- 🛡️ **Zero Footprint & Row-Level Security (RLS)**: Enforced PostgreSQL RLS policies guarantee users can only access their own private data.
+- ⏱️ **Auto Logout Idle Timer**: Protects active sessions on public lab PCs by logging out automatically after a set period of inactivity (5, 15, or 30 minutes).
+- 📁 **Vault Explorer**: Full file manager with folder organization, search, sorting (date/size/name), tag filtering, image lightbox previews, and syntax-highlighted code viewing.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Frontend** | Pure HTML5, Vanilla CSS3 (Custom Design System with CSS variables), Modern JavaScript ES6+ |
+| **Backend / BaaS** | [Supabase](https://supabase.com/) (PostgreSQL Database, Authentication, Storage Bucket) |
+| **Icons & Fonts** | Lucide Icons, Google Fonts (Outfit & Inter) |
+| **Hosting & Deployment** | [Vercel](https://vercel.com/) with Serverless Functions (`api/config.js`) |
+
+---
+
+## 📂 Project Architecture
+
 ```
 CloudVault/
-├── index.html        # Landing Page & Public share code downloader
-├── login.html        # Login Page
-├── register.html     # Registration Page
-├── dashboard.html    # Core dashboard interface (tabbed panels)
-├── schema.sql        # Database tables schema and RLS security policies
-├── .gitignore        # Prevents committing local config.js and env keys
-├── api/
-│   └── config.js     # Vercel Serverless Function serving credentials from env variables
+├── home.html               # Main Landing Page & Share Code Retriever
+├── dashboard.html          # Core Student Dashboard (Tabs: Overview, Upload, Vault, QuickText, Profile, Settings)
+├── login.html              # Secure Student Authentication Page
+├── register.html           # New Account Creation Page
+├── maintenance.html        # System Maintenance & Offline Fallback Page
+├── schema.sql              # Supabase Database Tables, RLS Policies & Bucket Setup
+├── vercel.json             # Vercel Deployment & URL Rewrite Configurations
 ├── css/
-│   ├── style.css     # Design system, themes, animations, utilities
-│   └── responsive.css# Mobile & Tablet layout overrides
+│   ├── style.css           # Core Design Tokens, Light/Dark Themes & Component Styles
+│   └── responsive.css      # Tablet & Mobile Responsive Overrides
 └── js/
-    ├── config.js     # [LOCAL ONLY] Ignored local development keys
-    ├── supabase.js   # Supabase client initializer and configuration cascades
-    ├── auth.js       # Login, register, password recovery flows, and toast component
-    ├── dashboard.js  # Main navigation, storage calculation, keyboard shortcuts
-    ├── upload.js     # Drag-and-Drop, Abortable upload, DB cataloging
-    ├── clipboard.js  # Quick Text manager, pasted notes txt file writer
-    ├── files.js      # Vault explorer, download URL generators, media previews, sharing codes
-    ├── settings.js   # Light/Dark mode toggles, inactivity auto-logout monitor
-    └── profile.js    # Initials avatars, display name changes, data wiping
+    ├── config.js           # Local Development Configuration (Git Ignored)
+    ├── supabase.js         # Supabase Client Initializer & Key Cascade Manager
+    ├── auth.js             # Authentication, Password Recovery & Toast Notifications
+    ├── dashboard.js        # Main Dashboard Navigation, Storage Meter & Shortcuts
+    ├── upload.js           # Abortable Drag-and-Drop Uploader with Progress Bars
+    ├── clipboard.js        # Quick Text Snippets & Clipboard File Generation
+    ├── files.js            # Vault Explorer, Preview Lightbox & Share Code Generator
+    ├── settings.js         # Theme Switcher & Inactivity Auto-Logout Monitor
+    ├── profile.js          # Profile Avatars, Name Updates & Account Deletion
+    ├── admin.js            # Super Admin Control Center & Analytics
+    └── version-popup.js    # Website-themed "Experience New Version" Pop-up Modal
 ```
 
 ---
 
-## 🛠️ Step-by-Step Setup Guide
+## 🚀 Quick Setup & Installation
 
-To run CloudVault locally or deploy it to Vercel, follow these setup steps:
+### 1. Clone the Repository
+```bash
+git clone https://github.com/aayushparekh27/CloudVault.git
+cd CloudVault
+```
 
-### 1. Set up your Supabase Project
-1. Create a free account at [Supabase](https://supabase.com/).
-2. Create a new project named `CloudVault`.
-3. In your Supabase project dashboard, navigate to the **SQL Editor** tab in the sidebar.
-4. Click **New query**, paste the entire contents of the [schema.sql](file:///c:/Users/Admin/OneDrive/Desktop/CloudVault/schema.sql) file, and click **Run**.
-   - This creates the `files`, `notes`, and `share_codes` database tables.
-   - This enables Row Level Security (RLS) and configures security policies so users can only access their own files.
-   - This creates a storage bucket called `vault` and sets its upload/read policies.
-5. Under **Authentication** -> **Sign In / Providers** -> **Anonymous**, toggle **"Allow anonymous sign-ins"** to **Enabled (On)** and click **Save changes**.
+### 2. Configure Supabase Backend
+1. Create a project at [Supabase](https://supabase.com/).
+2. Open the **SQL Editor** in your Supabase dashboard.
+3. Paste and run the entire contents of [schema.sql](file:///c:/Users/Admin/OneDrive/Desktop/CloudVault/schema.sql). This will:
+   - Create `files`, `notes`, and `share_codes` database tables.
+   - Set up Row-Level Security (RLS) policies.
+   - Create a private storage bucket named `vault`.
+4. In **Authentication** -> **Providers** -> **Anonymous**, enable **Allow Anonymous Sign-ins**.
 
-### 2. Configure Storage Bucket
-1. In your Supabase dashboard, go to **Storage**.
-2. Make sure you see a bucket named `vault`. If it wasn't automatically created by the SQL script, click **New bucket**, name it `vault`, set it to **Private** (do not toggle public access), and click **Create**.
-3. Under Storage settings, verify that Row Level Security (RLS) is enabled for the `vault` bucket.
+### 3. Local Development Keys
+Create or update `js/config.js` with your Supabase credentials:
+```javascript
+window.ENV_SUPABASE_URL = "https://your-project.supabase.co";
+window.ENV_SUPABASE_ANON_KEY = "your-supabase-anon-key";
+```
 
-### 3. Local Development Credentials
-1. Edit the file [js/config.js](file:///c:/Users/Admin/OneDrive/Desktop/CloudVault/js/config.js) in your local workspace.
-2. Replace the `SUPABASE_URL` and `SUPABASE_ANON_KEY` values with your project's credentials.
-3. This file is ignored by `.gitignore` so your secret API keys are never leaked to public git repositories.
-
-### 4. Production Vercel Deployment & Environment Variables
-When deploying to Vercel, you do not need to upload `js/config.js`. Vercel will securely load your keys from the environment:
-1. Go to your **Vercel Project Dashboard** -> **Settings** -> **Environment Variables**.
-2. Create the following two variables:
-   - `SUPABASE_URL` : (Your Supabase Project URL, e.g., `https://xxxx.supabase.co`)
-   - `SUPABASE_ANON_KEY` : (Your Supabase Publishable/Anon API Key)
-3. Deploy the project. The serverless function inside `api/config.js` will automatically read these variables and securely load them for the frontend website on load.
-4. *Fallback Wizard*: If both local files and Vercel variables are missing, the website will show a beautiful setup connection wizard that stores inputs locally in `localStorage` for testing.
+### 4. Deploying to Vercel
+1. Push your repository to GitHub.
+2. Import the project into **Vercel**.
+3. In **Project Settings** -> **Environment Variables**, add:
+   - `SUPABASE_URL`: Your Supabase Project URL
+   - `SUPABASE_ANON_KEY`: Your Supabase Anon Key
+4. Vercel will automatically serve the keys via the serverless endpoint `/api/config.js`.
 
 ---
 
-## 💎 Features Walkthrough
+## 🔒 Security & Privacy
 
-### 1. Landing Page Sharing Code Retrieve
-- On the landing page, click the **Access Shared File via Temporary Code** input box.
-- Enter a 6-digit sharing code generated from another device.
-- If the code is active (expires in 30 minutes), a download box pops up. You can download the file instantly without even having to register or log in on the target computer!
+- **Row Level Security (RLS)**: Database tables and storage objects are locked down with PostgreSQL RLS rules. Users cannot read, modify, or delete files belonging to other accounts.
+- **Tab Self-Destruct**: Closing the browser tab on lab PCs immediately clears session state and active tokens.
+- **Auto-Expiring Share Codes**: Share codes automatically expire after 30 minutes to prevent unauthorized access.
 
-### 2. Send to Server (Uploader)
-- Drag and drop files directly onto the dotted card or select them.
-- Features active uploads list with progress bars, individual **Cancel** buttons (using `AbortController`), and **Retry** triggers.
-- Constrained to **100MB** max per file.
+---
 
-### 3. Clipboard Pasting (CTRL + SHIFT + V)
-- Pressing `Ctrl + Shift + V` on the dashboard opens a paste panel.
-- Entering text and saving writes a physical `clipboard_[timestamp].txt` file into the storage bucket, logs it in the files database, and registers it in the snippets table!
+## 👨‍💻 Author & Attribution
 
-### 4. Vault File Management (Receive)
-- Switch layout between **Grid** and **List**.
-- Filter files by tag (Images, Documents, Code, Text, ZIPs, Others).
-- Sort files by size, date, or name, and perform instant searching.
-- Open **Preview** modal for Images (lightbox) and Text/Code files (with scrollable syntax code display). PDFs are opened directly in a clean browser preview.
-- Rename, delete, or generate a **6-digit Sharing Code**.
+Developed with ❤️ by **Aayush Parekh**  
+- **Portfolio**: [https://aayushparekhportfolio.vercel.app/](https://aayushparekhportfolio.vercel.app/)  
+- **GitHub**: [@aayushparekh27](https://github.com/aayushparekh27)  
+- **Live Website**: [https://hometolab.vercel.app/](https://hometolab.vercel.app/)
 
-### 5. Inactivity Auto-Logout
-- In the Settings panel, configure the auto-logout idle timer (Disabled, 5 mins, 15 mins, 30 mins).
-- Keeps track of user activity (keyboards, mouse movements, scrolling, touches). If inactive, automatically logs the student out to protect their session on shared lab computers.
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
