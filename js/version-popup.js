@@ -352,7 +352,7 @@
                     </svg>
                 </div>
 
-                <h2 id="cv-version-title" class="cv-version-title">Experience the New Version of CloudVault 🚀</h2>
+                <h2 id="cv-version-title" class="cv-version-title">Experience the New Version of CloudVault </h2>
                 <p class="cv-version-subtitle">
                     Upgrade to our enhanced student cloud platform with temporary 6-digit sharing codes, instant text clipboard bridge, and zero footprint privacy!
                 </p>
